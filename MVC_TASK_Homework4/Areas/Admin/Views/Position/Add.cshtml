@@ -1,0 +1,16 @@
+﻿
+@model AddPositionVM
+<div>
+    <h2>
+        Add Position
+    </h2>
+<form asp-controller="Position" asp-action="Add" method="post">
+    <div class="mb-3">
+        <label for="exampleInputEmail1" class="form-label">Name</label>
+        <input asp-for="Name" type="text" class="form-control" id="Name" aria-describedby="Name">
+       <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+  
+    <button type="submit" class="btn btn-primary">Add New Position</button>
+</form>
+</div>

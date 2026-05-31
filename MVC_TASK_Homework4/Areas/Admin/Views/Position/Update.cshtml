@@ -1,0 +1,15 @@
+﻿@model UpdatePositionVM
+<div>
+    <h2>
+       Update Position
+    </h2>
+    <form asp-controller="Position" asp-action="Update" method="post">
+        <div class="mb-3">
+            <label for="Name" class="form-label">Name</label>
+            <input asp-for="Name" type="text" class="form-control" id="Name" aria-describedby="Name">
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+  
+        <button type="submit" class="btn btn-primary">Update Position</button>
+    </form>
+</div>

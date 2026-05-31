@@ -1,0 +1,46 @@
+﻿@model UpdateEmployeeVM
+<div>
+    <h2>
+        Update Employee
+    </h2>
+    <form asp-controller="Employee" asp-action="Update" method="post" enctype="multipart/form-data">
+        <div class="mb-3">
+            <label for="Name" class="form-label">Name</label>
+            <input asp-for="Name" type="text" class="form-control" id="Name" aria-describedby="Name">
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label for="SurName" class="form-label">SurName</label>
+            <input asp-for="SurName" type="text" class="form-control" id="SurName" aria-describedby="SurName">
+            <span asp-validation-for="SurName" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label for="Description" class="form-label">Description</label>
+            <input asp-for="Description" type="text" class="form-control" id="Description" aria-describedby="Description">
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label for="PositionId" class="form-label">Position</label>
+            @*  <input asp-for="PositionId" type="text" class="form-control" id="PositionId" aria-describedby="PositionId"> *@
+            <select asp-for="PositionId" class="form-select" aria-label="Default select example">
+                <option disabled selected>Select positions</option>
+                @foreach (Position position in ViewBag.Positions)
+                {
+                    <option value="@position.Id">@position.Name</option>
+                    <span asp-validation-for="PositionId" class="text-danger"></span>
+                }
+
+                   
+            </select>
+           
+        </div>
+        <div class="mb-3">
+            <label for="ImageFile" class="form-label">Image</label>
+            <input asp-for="ImageFile" type="file" class="form-control" id="ImageFile" aria-describedby="ImageFile">
+            <span asp-validation-for="ImageFile" class="text-danger"></span>
+        </div>
+        >
+  
+        <button type="submit" class="btn btn-primary">Update Employee</button>
+    </form>
+</div>
